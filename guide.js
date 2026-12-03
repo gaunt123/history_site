@@ -1,5 +1,9 @@
 "use strict";
 
+// Set this to the deployed workers.dev origin to enable the guide on GitHub Pages.
+const guideWorkerOrigin = "https://atlas-1941-guide.history-site.workers.dev";
+const guidePagesOrigin = "https://gaunt123.github.io";
+
 const guideForm = document.getElementById("guide-form");
 const guideCity = document.getElementById("guide-city");
 const guideMonth = document.getElementById("guide-month");
@@ -59,8 +63,11 @@ guideForm.addEventListener("submit", async (event) => {
   const city = guideCity.value;
   const month = guideMonth.value;
   const title = `${guideCity.selectedOptions[0].textContent}, ${guideMonth.selectedOptions[0].textContent.toLowerCase()}`;
-  if (location.protocol === "file:") {
-    guideStatus.textContent = "Для ответа ИИ откройте портал через Cloudflare Worker.";
+  const onGitHubPages = location.origin === guidePagesOrigin;
+  if (location.protocol === "file:" || (onGitHubPages && !guideWorkerOrigin)) {
+    guideStatus.textContent = onGitHubPages
+      ? "ИИ-гид пока не подключён к Cloudflare."
+      : "Для ответа ИИ откройте портал через Cloudflare Worker.";
     showGuideResult(title, "Исторические материалы по городу можно открыть ниже.", offlineSources(city));
     return;
   }
@@ -71,7 +78,9 @@ guideForm.addEventListener("submit", async (event) => {
   try {
     const params = new URLSearchParams({ city, month });
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(25000)]);
-    const response = await fetch(`/api/guide?${params}`, { signal });
+    const endpoint = new URL("/api/guide", onGitHubPages ? guideWorkerOrigin : location.origin);
+    endpoint.search = params.toString();
+    const response = await fetch(endpoint, { signal, credentials: "omit" });
     if (!response.ok) throw new Error("Guide service unavailable");
     const result = await response.json();
     if (guideRequest !== request) return;
