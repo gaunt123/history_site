@@ -269,6 +269,18 @@ filters.addEventListener("click", (event) => {
   });
 });
 
+document.querySelector(".timeline").addEventListener("click", (event) => {
+  const link = event.target.closest("[data-map-city]");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const index = locations.findIndex((city) => city.id === link.dataset.mapCity);
+  if (index < 0) return;
+  event.preventDefault();
+  selectCity(index);
+  locateCity(locations[index]);
+  locations[index].marker.focus({ preventScroll: true });
+  mapWindow.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "instant" : "smooth" });
+});
+
 function openLinkedDossier() {
   const city = cities.find((item) => `#${item.id}` === location.hash);
   if (city) byId(city.id).open = true;
