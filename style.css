@@ -305,7 +305,11 @@ body:has(.scan-viewer[open]) { overflow-y: hidden; }
 #guide-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); align-items: end; }
 #guide-form label { display: grid; gap: var(--space-2xs); }
 #guide-form select { min-width: 0; min-height: 46px; padding: 0 var(--space-sm); background: var(--color-sheet); border: 1px solid var(--color-rule); border-radius: 6px; color: var(--color-ink); font: inherit; }
-#guide-form select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+#guide-form .guide-question, #guide-question-note { grid-column: 1 / -1; }
+#guide-question { width: 100%; min-width: 0; resize: vertical; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-rule); border-radius: 6px; background: var(--color-sheet); color: var(--color-ink); font: inherit; }
+#guide-question::placeholder { color: var(--color-muted); }
+#guide-question-note { color: var(--color-muted); font-size: .88rem; }
+#guide-question:focus-visible, #guide-form select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 #guide-form button { grid-column: 1 / -1; justify-self: start; }
 .guide-status:not(:empty) { margin-top: var(--space-sm); color: var(--color-muted); }
 .guide-result { margin-top: var(--space-md); border-top: 1px solid var(--color-rule); padding-top: var(--space-md); }

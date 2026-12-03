@@ -7,6 +7,7 @@ const guidePagesOrigin = "https://gaunt123.github.io";
 const guideForm = document.getElementById("guide-form");
 const guideCity = document.getElementById("guide-city");
 const guideMonth = document.getElementById("guide-month");
+const guideQuestion = document.getElementById("guide-question");
 const guideStatus = document.getElementById("guide-status");
 const guideResult = document.getElementById("guide-result");
 const guideAnswer = document.getElementById("guide-answer");
@@ -49,7 +50,9 @@ function showGuideResult(title, text, sources) {
   guideResult.hidden = false;
 }
 
-guideForm.addEventListener("change", resetGuide);
+guideCity.addEventListener("change", resetGuide);
+guideMonth.addEventListener("change", resetGuide);
+guideQuestion.addEventListener("input", resetGuide);
 document.addEventListener("atlas-city", (event) => {
   if (guideCity.value !== event.detail) {
     guideCity.value = event.detail;
@@ -62,6 +65,7 @@ guideForm.addEventListener("submit", async (event) => {
   resetGuide();
   const city = guideCity.value;
   const month = guideMonth.value;
+  const question = guideQuestion.value.trim();
   const title = `${guideCity.selectedOptions[0].textContent}, ${guideMonth.selectedOptions[0].textContent.toLowerCase()}`;
   const onGitHubPages = location.origin === guidePagesOrigin;
   if (location.protocol === "file:" || (onGitHubPages && !guideWorkerOrigin)) {
@@ -80,7 +84,12 @@ guideForm.addEventListener("submit", async (event) => {
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(25000)]);
     const endpoint = new URL("/api/guide", onGitHubPages ? guideWorkerOrigin : location.origin);
     endpoint.search = params.toString();
-    const response = await fetch(endpoint, { signal, credentials: "omit" });
+    const response = await fetch(endpoint, {
+      signal,
+      credentials: "omit",
+      method: question ? "POST" : "GET",
+      body: question || undefined,
+    });
     if (!response.ok) throw new Error("Guide service unavailable");
     const result = await response.json();
     if (guideRequest !== request) return;
@@ -90,7 +99,12 @@ guideForm.addEventListener("submit", async (event) => {
       guideStatus.textContent = "Справка за выбранный месяц отсутствует.";
       showGuideResult(title, `${result.text} Материалы есть за следующие месяцы: ${labels}.`, offlineSources(city));
     } else {
-      guideStatus.textContent = result.mode === "ai" ? "Ответ ИИ по материалам атласа" : "ИИ сейчас недоступен. Показана справка из материалов атласа.";
+      const statuses = {
+        ai: "Ответ ИИ по материалам атласа",
+        insufficient: "В справке нет ответа на этот вопрос.",
+        reference: "ИИ сейчас недоступен. Показана справка из материалов атласа.",
+      };
+      guideStatus.textContent = statuses[result.mode];
       showGuideResult(title, result.text, result.sources);
     }
   } catch {
