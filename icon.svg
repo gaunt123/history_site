@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="7" fill="#d3a68f"/><g fill="none" stroke="#26211b" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l8-3 8 3 8-3v19l-8 3-8-3-8 3zM14 7v19m8-16v19"/><path d="M8.8 19.8l8.4-5.8 5.2 4.3 4.7-4.4" stroke-dasharray="2 2"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+<title>Рубеж</title>
+<rect width="36" height="36" rx="6" fill="#eee8db"/>
+<g transform="translate(2 2) scale(.4)" fill="none" stroke="#25211d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 49Q18 19 39 22T70 10M13 57Q25 30 43 33T71 19M18 64Q31 43 47 44T72 32M31 70Q43 54 57 56T73 46"/>
+<path d="M13 62 32 40 49 43 69 21" stroke="#854638" stroke-width="3.3" stroke-dasharray="4 4"/>
+<circle cx="32" cy="40" r="4.3" fill="#854638" stroke="#854638"/>
+</g></svg>
