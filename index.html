@@ -6,9 +6,9 @@
 <meta name="description" content="Интерактивный исторический атлас восьми городов Московской битвы. Карта, хронология и архивные материалы.">
 <title>Города, принявшие удар врага (Атлас Московской битвы)</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=question-1">
+<link rel="stylesheet" href="style.css?v=question-2">
 <script defer src="atlas.js"></script>
-<script defer src="guide.js?v=question-1"></script>
+<script defer src="guide.js?v=question-2"></script>
 </head>
 <body>
 <a class="skip" href="#map">К карте</a>
@@ -101,23 +101,15 @@
 
 <section class="guide-section" id="guide" aria-labelledby="guide-title">
 <div class="wrap section guide-layout">
-<div class="section-title"><h2 id="guide-title">ИИ-гид</h2><p>Выберите город и месяц. Задайте свой вопрос или запросите общую справку со ссылками на источники.</p></div>
+<div class="section-title"><h2 id="guide-title">ИИ-гид</h2><p>Задайте вопрос о Московской битве. Гид ответит по материалам атласа и покажет источники.</p></div>
 <div class="guide-main">
 <noscript><p>Для работы гида включите JavaScript.</p></noscript>
 <form id="guide-form" hidden>
-<label for="guide-city">Город<select id="guide-city" name="city">
-<option value="volokolamsk">Волоколамск</option><option value="dmitrov">Дмитров</option><option value="klin">Клин</option><option value="istra">Истра</option><option value="mozhaysk">Можайск</option><option value="naro">Наро-Фоминск</option><option value="serpukhov">Серпухов</option><option value="tula">Тула</option><option value="moscow">Москва</option>
-</select></label>
-<label for="guide-month">Месяц<select id="guide-month" name="month">
-<option value="1941-09">Сентябрь 1941</option><option value="1941-10">Октябрь 1941</option><option value="1941-11">Ноябрь 1941</option><option value="1941-12" selected>Декабрь 1941</option><option value="1942-01">Январь 1942</option><option value="1942-02">Февраль 1942</option><option value="1942-03">Март 1942</option><option value="1942-04">Апрель 1942</option>
-</select></label>
-<label class="guide-question" for="guide-question">Ваш вопрос <textarea id="guide-question" name="question" maxlength="400" rows="3" placeholder="Например, когда советские войска вошли в город?" aria-describedby="guide-question-note"></textarea></label>
-<p id="guide-question-note">Можно оставить поле пустым и получить общую справку.</p>
+<label class="guide-question" for="guide-question">Ваш вопрос<textarea id="guide-question" name="question" maxlength="400" rows="3" placeholder="Например, кто руководил СССР во время Московской битвы?" required></textarea></label>
 <button class="key primary" type="submit">Спросить гида</button>
 </form>
 <p id="guide-status" class="guide-status" role="status"></p>
 <div id="guide-result" class="guide-result" hidden>
-<h3 id="guide-result-title"></h3>
 <p id="guide-answer"></p>
 <div id="guide-sources" hidden><h4>Источники</h4><ul></ul></div>
 </div>

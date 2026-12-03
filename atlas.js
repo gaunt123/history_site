@@ -72,7 +72,6 @@ function selectCity(index, animate = true) {
   link.href = city === capital ? "#chronology" : `#${city.id}`;
   link.textContent = city === capital ? "К хронологии" : "Открыть досье";
   drawConnection(city);
-  document.dispatchEvent(new CustomEvent("atlas-city", { detail: city.id }));
   if (!pointerOverMap) parkLoupe();
   if (animate && !reduceMotion.matches) {
     for (const panel of [entry.querySelector(".entry-head"), entry.querySelector(".entry-body")]) {
