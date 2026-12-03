@@ -56,7 +56,7 @@ guideForm.addEventListener("submit", async (event) => {
   const request = new AbortController();
   guideRequest = request;
   guideForm.setAttribute("aria-busy", "true");
-  guideStatus.textContent = "Ищу ответ в материалах атласа…";
+  guideStatus.textContent = "Ищу в электронном архиве и материалах атласа…";
   try {
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(25000)]);
     const endpoint = new URL("/api/guide", location.origin === guidePagesOrigin ? guideWorkerOrigin : location.origin);
@@ -65,7 +65,7 @@ guideForm.addEventListener("submit", async (event) => {
     if (guideRequest !== request) return;
     if (!response.ok && result.mode !== "unavailable") throw new Error();
     const statuses = {
-      ai: "Ответ ИИ по материалам атласа",
+      ai: result.online ? "Ответ ИИ с найденными архивными источниками" : "Ответ ИИ по материалам атласа",
       insufficient: "Ответ в материалах не найден.",
       unavailable: "Сервис ИИ временно недоступен.",
     };
