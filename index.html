@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Интерактивный исторический атлас восьми городов Московской битвы. Карта, хронология и архивные материалы.">
+<title>Города, принявшие удар врага (Атлас Московской битвы)</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="atlas.js"></script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#map">К карте</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="#" aria-label="Атлас 1941, начало страницы"><img src="icon.svg" alt="" width="31" height="31">Атлас 1941</a>
+<nav aria-label="Разделы портала"><a href="#map">Карта</a><a href="#chronology">Хронология</a><a href="#cities">Города</a><a href="#guide">Гид</a><a href="#archive">Архив</a><a href="#quiz">Тест</a></nav>
+</div></header>
+<main>
+<section class="hero" id="map" aria-labelledby="title">
+<div class="map" aria-label="Интерактивная карта подступов к Москве">
+<div class="map-window" id="map-window">
+  <div class="map-layer" id="map-layer">
+    <img class="terrain" src="survey.svg" alt="Схематическая карта с городами, реками и декоративными горизонталями" draggable="false">
+    <svg class="connections" viewBox="0 0 960 720" aria-hidden="true"><path id="connection" d="M252 152 Q479.5 146.5 683 232" pathLength="1"/></svg>
+    <div id="markers" class="markers"></div>
+  </div>
+  <div class="loupe" id="loupe" aria-hidden="true" hidden>
+    <div class="loupe-scene" id="loupe-scene">
+      <img class="terrain" src="survey-interactive.svg" alt="" draggable="false">
+      <svg class="connections" viewBox="0 0 960 720"><use href="#connection"/></svg>
+    </div>
+    <svg class="loupe-reticle" viewBox="0 0 100 100" fill="none" focusable="false">
+      <path d="M50 4v5m0 82v5M4 50h5m82 0h5M50 44v12m-6-6h12" stroke="currentColor" stroke-width=".8"/>
+    </svg>
+  </div>
+</div>
+<div class="map-controls" hidden aria-label="Управление картой">
+<button class="key loupe-key" id="loupe-toggle" type="button" aria-controls="loupe" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="5.6"/><path d="m14 14 5 5"/></svg><span>Лупа</span></button>
+</div>
+</div>
+<div class="wrap hero-inner">
+<div class="intro">
+<p class="period">С 30.09.1941 по 20.04.1942</p>
+<h1 id="title">Города, принявшие удар врага</h1>
+<p class="lead">Восемь городов на подступах к Москве. История обороны и освобождения в документах и датах.</p>
+<div class="actions"><a class="key primary" id="explore" href="#cities">Исследовать карту</a><a class="key" href="#chronology">Хронология</a></div>
+</div>
+<article class="entry" id="city-entry" aria-label="Карточка выбранного города">
+<div class="entry-head" aria-live="polite"><div class="entry-meta"><span id="entry-type">Освобождение</span><time id="entry-date" datetime="1941-12-20">20 декабря 1941</time></div><h2 id="entry-title">Волоколамск</h2></div>
+<div class="entry-body">
+<div class="entry-grid"><div><span>Направление</span><strong id="entry-sector">Северо-запад</strong></div><div><span>Рубеж</span><strong id="entry-place">Река Лама</strong></div></div>
+<p id="entry-summary">Первый крупный узел обороны на северном участке Можайской линии.</p>
+</div>
+<div class="entry-foot"><button id="previous" type="button" aria-label="Предыдущий город" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor"/></svg></button><a id="entry-link" href="#volokolamsk">Открыть досье</a><button id="next" type="button" aria-label="Следующий город" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor"/></svg></button></div>
+</article>
+</div>
+</section>
+<div class="map-caption"><div class="wrap caption-inner"><div class="legend"><span><i class="symbol disc"></i> Освобождение</span><span><i class="symbol diamond"></i> Оборона</span><span><i class="symbol triangle"></i> Столица</span></div><span>Схема. Рельеф и связи условны</span></div></div>
+
+<section class="wrap section timeline-section" id="chronology" aria-labelledby="time-title">
+<div class="section-title"><h2 id="time-title">Хронология</h2><p>От первых боёв на Можайской линии до освобождения городов в ходе наступления.</p></div>
+<div class="filters" id="filters" role="group" aria-label="Период событий" hidden>
+<button class="key" type="button" data-filter="all" aria-pressed="true">Все события</button><button class="key" type="button" data-filter="defense" aria-pressed="false">Оборона</button><button class="key" type="button" data-filter="advance" aria-pressed="false">Наступление</button>
+</div>
+<ol class="timeline">
+<li data-phase="defense"><time datetime="1941-09-30">30 сентября 1941</time><div><h3>Начало битвы за Москву</h3><p><span id="answer-battle-start" class="answer-passage" tabindex="-1">Германское наступление начинается на брянском направлении.</span></p></div></li>
+<li data-phase="defense"><time datetime="1941-10-18">18 октября 1941</time><div><h3><a href="#mozhaysk">Оккупация Можайска</a></h3><p>К этому времени уже идут тяжёлые бои на Бородинском поле.</p></div></li>
+<li data-phase="defense"><time datetime="1941-10-30">30 октября 1941</time><div><h3><a href="#tula">Атаки на южную окраину Тулы</a></h3><p>Войска 50-й армии и Тульский рабочий полк участвуют в обороне города.</p></div></li>
+<li data-phase="defense"><time datetime="1941-11-28">28 ноября 1941</time><div><h3><a href="#dmitrov">Бои у Яхромы и Перемилова</a></h3><p>Противник выходит к каналу Москва-Волга на подступах к Дмитрову.</p></div></li>
+<li data-phase="advance"><time datetime="1941-12-05">5 декабря 1941</time><div><h3>Начало контрнаступления</h3><p><span id="answer-counteroffensive" class="answer-passage" tabindex="-1">Первыми переходят в наступление войска Калининского фронта.</span></p></div></li>
+<li data-phase="advance"><time datetime="1941-12-11">11 декабря 1941</time><div><h3><a href="#istra">Освобождение Истры</a></h3><p>Бои на этом направлении продолжаются у Истринского водохранилища.</p></div></li>
+<li data-phase="advance"><time datetime="1941-12-15">15 декабря 1941</time><div><h3><a href="#klin">Освобождение Клина</a></h3><p>Советские части входят в город в ходе Клинско-Солнечногорской операции.</p></div></li>
+<li data-phase="advance"><time datetime="1941-12-20">20 декабря 1941</time><div><h3><a href="#volokolamsk">Освобождение Волоколамска</a></h3><p>Красная армия возвращает город на северном участке Можайской линии.</p></div></li>
+<li data-phase="advance"><time datetime="1941-12-26">26 декабря 1941</time><div><h3><a href="#naro">Освобождение Наро-Фоминска</a></h3><p>Части 33-й армии выбивают противника из города.</p></div></li>
+<li data-phase="advance"><time datetime="1942-01-20">20 января 1942</time><div><h3><a href="#mozhaysk">Освобождение Можайска</a></h3><p>Уличные бои завершаются освобождением города.</p></div></li>
+<li data-phase="advance"><time datetime="1942-04-20">20 апреля 1942</time><div><h3>Завершение Московской битвы</h3><p>Заканчивается Ржевско-Вяземская наступательная операция.</p></div></li>
+</ol>
+</section>
+
+<section class="city-section" id="cities" aria-labelledby="city-title"><div class="wrap section">
+<div class="section-title"><h2 id="city-title">Городские досье</h2><p>Что произошло в каждом городе и почему этот участок был важен для обороны Москвы.</p></div>
+<div class="dossiers">
+<details id="volokolamsk" data-lat="56.04" data-lon="35.96" data-date="1941-12-20" data-label="20 декабря 1941" data-kind="free" data-sector="Северо-запад" data-place="Река Лама" data-summary="Первый крупный узел обороны на северном участке Можайской линии.">
+<summary><span>Волоколамск</span><span>Рубеж на Ламе</span></summary><div class="dossier-text"><p>Волоколамск, Можайск, Малоярославец и Калуга составляли основные узлы Можайской линии обороны. <span id="answer-panfilov" class="answer-passage" tabindex="-1">На Волоколамском направлении сражалась 16-я армия, в том числе 316-я стрелковая дивизия Ивана Панфилова.</span></p><p>В конце октября город оказался под оккупацией. 20 декабря 1941 года советские войска вошли в Волоколамск. Документы Генштаба позволяют проследить, как действия на этом направлении готовились и согласовывались в декабре.</p><a href="https://www.prlib.ru/section/1340872?page=21">Донесения Западного фронта, Президентская библиотека</a></div></details>
+<details id="dmitrov" data-lat="56.34" data-lon="37.52" data-date="1941-11-28" data-label="28 ноября 1941" data-kind="defense" data-sector="Север" data-place="Перемиловская высота" data-summary="На подступах к городу шли бои за переправу у Яхромы и восточный берег канала.">
+<summary><span>Дмитров</span><span>Рубеж у канала</span></summary><div class="dossier-text"><p>К концу ноября противник приблизился к Дмитрову. <span id="answer-canal" class="answer-passage" tabindex="-1">У Яхромы передовые немецкие части переправились через канал Москва-Волга и заняли Перемилово на восточном берегу.</span> Отсюда просматривались переправа и дороги, ведущие к Дмитрову.</p><p>Советские части отбили плацдарм. Дмитров остался под советским контролем, а на Перемиловской высоте в 1966 году установили памятник защитникам Москвы.</p><a href="https://welcome.mosreg.ru/ideas/zasitnyj-rubez">Перемиловская высота, путеводитель Московской области</a></div></details>
+<details id="klin" data-lat="56.33" data-lon="36.73" data-date="1941-12-15" data-label="15 декабря 1941" data-kind="free" data-sector="Северо-запад" data-place="Клинский узел" data-summary="Возвращение Клина стало одним из результатов наступления на северном крыле Западного фронта.">
+<summary><span>Клин</span><span>Северо-западный узел</span></summary><div class="dossier-text"><p>Клин стоял на шоссе и железной дороге между Москвой и Калинином. В конце ноября город заняли немецкие войска, наступавшие на северных подступах к столице.</p><p>Клинско-Солнечногорская операция отбросила северную ударную группировку противника. <span id="answer-klin-date" class="answer-passage" tabindex="-1">В ночь на 15 декабря советские части вошли в Клин.</span> Уже в 1942 году Военно-исторический отдел Генштаба выпустил очерк об этой операции.</p><a href="https://www.prlib.ru/item/1285614">Очерк А. В. Васильева, издание 1942 года</a></div></details>
+<details id="istra" data-lat="55.92" data-lon="36.86" data-date="1941-12-11" data-label="11 декабря 1941" data-kind="free" data-sector="Запад" data-place="Река Истра" data-summary="Освобождение города предшествовало прорыву обороны у Истринского водохранилища.">
+<summary><span>Истра</span><span>Река и водохранилище</span></summary><div class="dossier-text"><p>Река Истра и водохранилище образовывали естественную преграду на западных подступах к Москве. В конце ноября город оказался под оккупацией. В начале декабря этот район стал одним из участков советского контрнаступления.</p><p><span id="answer-istra-date" class="answer-passage" tabindex="-1">11 декабря советские войска освободили Истру.</span> К 15 декабря удалось прорвать оборону противника на рубеже водохранилища. Эти даты показывают, что возвращение города и бои за весь оборонительный рубеж были отдельными событиями.</p><a href="https://istrabibl.ru/wordpress/wp-content/uploads/2021/12/%D0%A7%D0%B5%D1%82%D0%B2%D0%B5%D1%80%D1%82%D1%8B%D0%B5-%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B5-%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D1%8F.pdf#page=20">«Воскресенские чтения», материалы Истринской библиотеки</a></div></details>
+<details id="mozhaysk" data-lat="55.51" data-lon="36.03" data-date="1942-01-20" data-label="20 января 1942" data-kind="free" data-sector="Запад" data-place="Бородинское поле" data-summary="Можайский участок прикрывал один из прямых путей к Москве с запада.">
+<summary><span>Можайск</span><span>Бородинский рубеж</span></summary><div class="dossier-text"><p><span id="answer-borodino" class="answer-passage" tabindex="-1">В октябре 1941 года на Бородинском поле оборонялась 32-я стрелковая дивизия полковника Виктора Полосухина.</span> Она встретила противника на местности, где уже были сооружены укрепления Можайской линии. 18 октября Можайск был занят немецкими войсками.</p><p>В январе 1942 года в боях за город участвовала 82-я мотострелковая дивизия. Бои за вокзал и городские кварталы продолжались несколько дней. 20 января Можайск был освобождён.</p><a href="https://nasledie-journal.ru/ru/journals/44.html">Исследование о Бородинском поле, Институт Наследия</a></div></details>
+<details id="naro" data-lat="55.38" data-lon="36.74" data-date="1941-12-26" data-label="26 декабря 1941" data-kind="free" data-sector="Юго-запад" data-place="Река Нара" data-summary="На Наре 33-я армия удерживала рубеж, а в декабре вернула город.">
+<summary><span>Наро-Фоминск</span><span>Переправы через Нару</span></summary><div class="dossier-text"><p><span id="answer-nara" class="answer-passage" tabindex="-1">Река Нара стала важным рубежом на юго-западном направлении.</span> Осенью бои шли в самом Наро-Фоминске и у переправ. Части 33-й армии удерживали позиции, прикрывая подступы к столице.</p><p>25 декабря ударные группы 33-й армии начали бои за возвращение города. На следующий день противник был выбит из Наро-Фоминска. Освобождение города стало частью наступления, которое продолжилось в направлении Боровска и Малоярославца.</p><a href="https://www.prlib.ru/history/1831749">Хроника наступления, Президентская библиотека</a></div></details>
+<details id="serpukhov" data-lat="54.92" data-lon="37.41" data-date="1941-10" data-label="Октябрь–декабрь 1941" data-kind="defense" data-sector="Юг" data-place="Река Ока" data-summary="49-я армия обороняла подступы к Серпухову и прикрывала южное направление.">
+<summary><span>Серпухов</span><span>Южный рубеж на Оке</span></summary><div class="dossier-text"><p><span id="answer-army49" class="answer-passage" tabindex="-1">Осенью 1941 года 49-я армия прикрывала южные подступы к Москве.</span> Линия её обороны шла через район Алексина и Серпухова, а далее по Протве. Важной задачей было удержать связь между Серпуховом и Тулой.</p><p>Город остался под советским контролем. Его роль в битве определялась боями за подступы и коммуникации, связывавшие южные участки обороны.</p><a href="https://www.militera.org/books/pdf/docs/sb_rubezh-boevoy-slavy.pdf#page=21">Сборник «Рубеж боевой славы», раздел о Серпухове</a></div></details>
+<details id="tula" data-lat="54.19" data-lon="37.62" data-date="1941-10-30" data-label="30 октября 1941" data-kind="defense" data-sector="Юг" data-place="Тульский боевой участок" data-summary="Войска 50-й армии и Тульский рабочий полк удержали город на южном направлении.">
+<summary><span>Тула</span><span>Оборона с юга</span></summary><div class="dossier-text"><p>В октябре в Туле начали эвакуацию оборонных предприятий и сформировали Тульский рабочий полк. <span id="answer-gorshkov" class="answer-passage" tabindex="-1">Его командиром стал капитан Анатолий Горшков.</span> 30 октября немецкие войска атаковали город с юга. Оборону держали части 50-й армии, рабочий полк и другие подразделения.</p><p>Тулу удержали, несмотря на попытки противника обойти город. В архивной подборке можно сопоставить схему обороны на 31 октября с донесениями и картой декабрьских боёв.</p><a href="https://heroes-arms.ru/tula.html">Виртуальная экспозиция Тульского музея оружия</a></div></details>
+</div></div></section>
+
+<section class="guide-section" id="guide" aria-labelledby="guide-title">
+<div class="wrap section guide-layout">
+<div class="section-title"><h2 id="guide-title">ИИ-гид</h2><p>Выберите город и месяц, чтобы узнать о событиях Московской битвы и открыть источники.</p></div>
+<div class="guide-main">
+<noscript><p>Для работы гида включите JavaScript.</p></noscript>
+<form id="guide-form" hidden>
+<label for="guide-city">Город<select id="guide-city" name="city">
+<option value="volokolamsk">Волоколамск</option><option value="dmitrov">Дмитров</option><option value="klin">Клин</option><option value="istra">Истра</option><option value="mozhaysk">Можайск</option><option value="naro">Наро-Фоминск</option><option value="serpukhov">Серпухов</option><option value="tula">Тула</option><option value="moscow">Москва</option>
+</select></label>
+<label for="guide-month">Месяц<select id="guide-month" name="month">
+<option value="1941-09">Сентябрь 1941</option><option value="1941-10">Октябрь 1941</option><option value="1941-11">Ноябрь 1941</option><option value="1941-12" selected>Декабрь 1941</option><option value="1942-01">Январь 1942</option><option value="1942-02">Февраль 1942</option><option value="1942-03">Март 1942</option><option value="1942-04">Апрель 1942</option>
+</select></label>
+<button class="key primary" type="submit">Спросить гида</button>
+</form>
+<p id="guide-status" class="guide-status" role="status"></p>
+<div id="guide-result" class="guide-result" hidden>
+<h3 id="guide-result-title"></h3>
+<p id="guide-answer"></p>
+<div id="guide-sources" hidden><h4>Источники</h4><ul></ul></div>
+</div>
+</div>
+</div></section>
+
+<section class="wrap section archive-section" id="archive" aria-labelledby="archive-title">
+<div class="section-title"><h2 id="archive-title">Архив</h2><p>Четыре документа 1941 года из фондов РГАСПИ, ЦА ФСБ и ЦАМО. Нажмите на изображение, чтобы открыть скан.</p></div>
+<div class="archive-layout">
+<article class="archive-document">
+<a class="document-image" href="documents/gko-1.jpg" target="_blank" rel="noopener" aria-label="Открыть скан. Постановление ГКО СССР № 813"><img src="documents/gko-1.jpg" alt="Скан первой страницы постановления ГКО СССР об осадном положении" loading="lazy" decoding="async"></a>
+<div class="document-info">
+<time datetime="1941-10-19">19 октября 1941</time>
+<h3>Постановление ГКО СССР № 813</h3>
+<p>О введении осадного положения в Москве и прилегающих районах.</p>
+<p class="document-holding">РГАСПИ, ф. 644</p>
+<div class="document-pages" aria-label="Листы постановления">
+<a href="documents/gko-1.jpg" target="_blank" rel="noopener">Лист 1</a>
+<a href="documents/gko-2.jpg" target="_blank" rel="noopener">Лист 2</a>
+<a href="documents/gko-3.jpg" target="_blank" rel="noopener">Лист 3</a>
+<a href="documents/gko-4.jpg" target="_blank" rel="noopener">Лист 4</a>
+</div>
+<a href="https://www.prlib.ru/item/1339595">Карточка в Президентской библиотеке</a>
+</div>
+</article>
+<article class="archive-document">
+<a class="document-image" href="documents/tula-1.jpg" target="_blank" rel="noopener" aria-label="Открыть скан. Схема обороны Тулы"><img src="documents/tula-1.jpg" alt="Подлинная схема обороны Тулы на 31 октября 1941 года" loading="lazy" decoding="async"></a>
+<div class="document-info">
+<time datetime="1941-10-31">31 октября 1941</time>
+<h3>Схема обороны Тулы</h3>
+<p>На схеме зафиксировано положение оборонительных участков города.</p>
+<p class="document-holding">ЦА ФСБ России, ф. 41</p>
+<a href="https://www.prlib.ru/item/1546852">Карточка в Президентской библиотеке</a>
+</div>
+</article>
+<article class="archive-document">
+<a class="document-image" href="documents/tula-report-1.jpg" target="_blank" rel="noopener" aria-label="Открыть скан. Боевое донесение о Туле"><img src="documents/tula-report-1.jpg" alt="Скан донесения Жукова в Ставку о событиях в районе Тулы" loading="lazy" decoding="async"></a>
+<div class="document-info">
+<time datetime="1941-12-06">6 декабря 1941</time>
+<h3>Боевое донесение о Туле</h3>
+<p>Г. К. Жуков докладывает Ставке об активизации действий противника в районе города.</p>
+<p class="document-holding">ЦАМО России, ф. 208</p>
+<a href="https://www.prlib.ru/item/1863921">Карточка в Президентской библиотеке</a>
+</div>
+</article>
+<article class="archive-document">
+<a class="document-image" href="documents/klin-1.jpg" target="_blank" rel="noopener" aria-label="Открыть скан. Боевое донесение о Клине"><img src="documents/klin-1.jpg" alt="Скан донесения Жукова Шапошникову о ходе боёв за Клин" loading="lazy" decoding="async"></a>
+<div class="document-info">
+<time datetime="1941-12-14">14 декабря 1941</time>
+<h3>Боевое донесение о Клине</h3>
+<p>Г. К. Жуков сообщает начальнику Генштаба Б. М. Шапошникову о ходе боёв за город.</p>
+<p class="document-holding">ЦАМО России, ф. 208</p>
+<a href="https://www.prlib.ru/item/1865245">Карточка в Президентской библиотеке</a>
+</div>
+</article>
+</div>
+<p class="archive-film"><a href="https://www.prlib.ru/node/1181392">Смотреть кинохронику Московской битвы</a> <span>Президентская библиотека, 41 секунда</span></p>
+</section>
+<section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+<div class="wrap section quiz-layout">
+<div class="section-title"><h2 id="quiz-title" tabindex="-1">Тест по Московской битве</h2><p>Десять вопросов по материалам портала. Если ошибётесь, сайт покажет предложение с ответом.</p></div>
+<div class="quiz-work">
+<noscript><p>Для прохождения теста включите JavaScript.</p></noscript>
+<form id="quiz-form" hidden>
+<p id="quiz-progress" class="quiz-progress"></p>
+<fieldset>
+<legend id="quiz-question" tabindex="-1"></legend>
+<div id="quiz-options" class="quiz-options"></div>
+</fieldset>
+<p id="quiz-feedback" role="status"></p>
+<button class="key primary" id="quiz-submit" type="submit">Проверить ответ</button>
+</form>
+<div id="quiz-result" hidden>
+<h3 id="quiz-score" tabindex="-1"></h3>
+<p>Вы прошли все десять вопросов.</p>
+<button class="key" id="quiz-restart" type="button">Пройти ещё раз</button>
+</div>
+</div></div>
+</section>
+</main>
+<dialog id="scan-viewer" class="scan-viewer" aria-label="Увеличенный архивный скан">
+<form method="dialog" class="scan-frame">
+<button class="key scan-close" type="submit" autofocus aria-label="Закрыть скан"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<img id="scan-image" alt="">
+</form>
+</dialog>
+<footer><div class="wrap footer-inner"><div><a class="brand" href="#">Атлас 1941</a><p>Образовательный портал о Московской битве. К 85-летию начала контрнаступления.</p></div><a href="#map">Вернуться к карте</a></div></footer>
+</body></html>
